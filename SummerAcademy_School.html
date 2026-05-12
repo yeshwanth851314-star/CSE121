@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summer Academy School Punjab — Your Gateway to Success</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== DESIGN TOKENS — UI/UX Pro Max ===== */
+  :root {
+    --color-primary:      #1e3c72;
+    --color-primary-l:    #2a5298;
+    --color-primary-d:    #152a52;
+    --color-accent:       #d4af37;
+    --color-accent-l:     #f0d54a;
+    --color-accent-d:     #b8941f;
+    --color-surface:      #f4f7ff;
+    --color-surface-alt:  #eef2ff;
+    --color-white:        #ffffff;
+    --color-text-1:       #1a1a2e;
+    --color-text-2:       #444466;
+    --color-text-3:       #94a3b8;
+    --color-success:      #16a34a;
+    --color-success-bg:   #dcfce7;
+    --color-error:        #dc2626;
+    --color-error-bg:     #fee2e2;
+    --color-border:       #dde3f0;
+
+    --shadow-sm:  0 1px 4px rgba(30,60,114,.08);
+    --shadow-md:  0 4px 16px rgba(30,60,114,.12);
+    --shadow-lg:  0 12px 32px rgba(30,60,114,.18);
+    --shadow-glow:0 4px 20px rgba(212,175,55,.45);
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body:    'Inter', -apple-system, sans-serif;
+
+    --transition: 200ms cubic-bezier(.4,0,.2,1);
+    --transition-fast: 150ms cubic-bezier(.4,0,.2,1);
+  }
+
+  /* ===== RESET ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: var(--font-body);
+    color: var(--color-text-1);
+    background: var(--color-surface);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+  input, textarea { font-family: inherit; }
+
+  /* ===== ACCESSIBILITY ===== */
+  .skip-link {
+    position: absolute; top: -100%; left: 0; z-index: 9999;
+    background: var(--color-accent); color: var(--color-primary);
+    padding: 12px 20px; font-weight: 700; border-radius: 0 0 var(--radius-md) 0;
+    transition: top var(--transition-fast);
+  }
+  .skip-link:focus { top: 0; }
+
+  *:focus-visible {
+    outline: 2.5px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ===== CONTAINER ===== */
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(30,60,114,.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 2px 12px rgba(0,0,0,.18);
+    transition: box-shadow var(--transition);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    color: #fff; font-family: var(--font-display);
+    font-size: 1.15rem; font-weight: 700;
+    text-decoration: none;
+    transition: opacity var(--transition-fast);
+    min-height: 44px;
+  }
+  .logo:hover { opacity: .9; }
+  .logo-icon {
+    width: 38px; height: 38px; flex-shrink: 0;
+    background: var(--color-accent);
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 22px; height: 22px; color: var(--color-primary); }
+
+  .nav-list {
+    display: flex; align-items: center; gap: 4px; list-style: none;
+  }
+  .nav-link {
+    display: flex; align-items: center;
+    padding: 8px 14px; min-height: 44px;
+    color: rgba(255,255,255,.85); font-size: .9375rem; font-weight: 500;
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-fast), background var(--transition-fast);
+    position: relative;
+  }
+  .nav-link::after {
+    content: ''; position: absolute; bottom: 4px; left: 14px; right: 14px;
+    height: 2px; background: var(--color-accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform var(--transition-fast);
+    border-radius: 2px;
+  }
+  .nav-link:hover, .nav-link.active {
+    color: #fff; background: rgba(255,255,255,.1);
+  }
+  .nav-link.active::after, .nav-link:hover::after { transform: scaleX(1); }
+
+  .hamburger {
+    display: none; align-items: center; justify-content: center;
+    width: 44px; height: 44px;
+    color: #fff; border-radius: var(--radius-sm);
+    transition: background var(--transition-fast);
+  }
+  .hamburger:hover { background: rgba(255,255,255,.12); }
+  .hamburger svg { width: 24px; height: 24px; transition: transform var(--transition); }
+
+  /* Mobile nav */
+  .mobile-nav {
+    display: none; position: absolute; top: 68px; left: 0; right: 0;
+    background: rgba(21,42,82,.98); backdrop-filter: blur(12px);
+    padding: 12px 16px 20px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    box-shadow: 0 12px 32px rgba(0,0,0,.3);
+  }
+  .mobile-nav.open { display: block; }
+  .mobile-nav .nav-list { flex-direction: column; align-items: stretch; gap: 2px; }
+  .mobile-nav .nav-link { padding: 12px 16px; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative; overflow: hidden;
+    min-height: 580px;
+    display: flex; align-items: center;
+    background: linear-gradient(135deg, #0d2247 0%, #1e3c72 45%, #2a5298 80%, #1a4a8a 100%);
+    padding: 80px 0;
+  }
+  .hero-bg-art {
+    position: absolute; inset: 0; pointer-events: none;
+    overflow: hidden;
+  }
+  .hero-circle {
+    position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,.04);
+  }
+  .hero-circle-1 { width: 500px; height: 500px; top: -120px; right: -80px; }
+  .hero-circle-2 { width: 300px; height: 300px; bottom: -80px; left: 10%; background: rgba(212,175,55,.06); }
+  .hero-circle-3 { width: 180px; height: 180px; top: 40%; right: 25%; }
+  .hero-dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .hero-content {
+    position: relative; z-index: 1;
+    text-align: center; color: #fff;
+    max-width: 780px; margin: 0 auto;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(212,175,55,.15); border: 1px solid rgba(212,175,55,.35);
+    color: var(--color-accent-l); font-size: .8125rem; font-weight: 600;
+    letter-spacing: .05em; padding: 5px 14px; border-radius: 100px;
+    margin-bottom: 20px; text-transform: uppercase;
+  }
+  .hero-eyebrow-dot { width: 6px; height: 6px; background: var(--color-accent); border-radius: 50%; }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 700; line-height: 1.15;
+    margin-bottom: 18px;
+    text-shadow: 0 2px 12px rgba(0,0,0,.25);
+  }
+  .hero-title span { color: var(--color-accent-l); }
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: rgba(255,255,255,.8); line-height: 1.7;
+    max-width: 580px; margin: 0 auto 36px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 28px; min-height: 48px;
+    font-size: .9375rem; font-weight: 600;
+    border-radius: var(--radius-md);
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition), opacity var(--transition);
+    cursor: pointer; touch-action: manipulation;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary {
+    background: var(--color-accent); color: var(--color-primary);
+    box-shadow: var(--shadow-glow);
+  }
+  .btn-primary:hover { background: var(--color-accent-l); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(212,175,55,.55); }
+  .btn-outline {
+    background: transparent; color: #fff;
+    border: 1.5px solid rgba(255,255,255,.45);
+  }
+  .btn-outline:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.8); transform: translateY(-2px); }
+  .btn-navy {
+    background: var(--color-primary); color: #fff;
+    box-shadow: var(--shadow-md);
+  }
+  .btn-navy:hover { background: var(--color-primary-l); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+  .welcome-message {
+    display: none; align-items: center; gap: 10px;
+    background: rgba(212,175,55,.15); border: 1px solid rgba(212,175,55,.4);
+    color: var(--color-accent-l); padding: 14px 20px;
+    border-radius: var(--radius-md); font-size: 1.05rem; font-weight: 500;
+    margin-top: 24px; max-width: 480px; margin-left: auto; margin-right: auto;
+    animation: slideDown .25s ease;
+  }
+  .welcome-message.show { display: flex; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-scroll-hint {
+    position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    color: rgba(255,255,255,.45); font-size: .75rem; letter-spacing: .04em;
+  }
+  .scroll-arrow {
+    width: 28px; height: 28px; border-right: 2px solid; border-bottom: 2px solid;
+    border-color: rgba(255,255,255,.35); transform: rotate(45deg);
+    animation: scrollBounce 2s ease-in-out infinite;
+  }
+  @keyframes scrollBounce {
+    0%, 100% { transform: rotate(45deg) translate(0,0); opacity: .5; }
+    50% { transform: rotate(45deg) translate(3px,3px); opacity: 1; }
+  }
+
+  /* ===== SECTION COMMONS ===== */
+  section { padding: 88px 0; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--color-primary-l); font-size: .8125rem; font-weight: 600;
+    letter-spacing: .06em; text-transform: uppercase; margin-bottom: 14px;
+  }
+  .section-tag::before {
+    content: ''; display: block; width: 28px; height: 2.5px;
+    background: var(--color-accent); border-radius: 2px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 700; color: var(--color-primary); line-height: 1.25;
+    margin-bottom: 16px;
+  }
+  .section-desc {
+    font-size: 1.0625rem; color: var(--color-text-2); line-height: 1.75;
+    max-width: 600px;
+  }
+  .section-header { margin-bottom: 56px; }
+  .section-header.centered { text-align: center; }
+  .section-header.centered .section-tag { justify-content: center; }
+  .section-header.centered .section-desc { margin: 0 auto; }
+
+  /* ===== ABOUT ===== */
+  .about { background: var(--color-white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: center;
+  }
+  .about-text p {
+    color: var(--color-text-2); line-height: 1.8; margin-bottom: 18px;
+    font-size: 1.0125rem;
+  }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-text .highlight {
+    color: var(--color-primary); font-weight: 600;
+  }
+
+  .stats-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .stat-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg); padding: 28px 24px;
+    text-align: center;
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .stat-icon {
+    width: 52px; height: 52px; margin: 0 auto 14px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-l));
+    border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;
+  }
+  .stat-icon svg { width: 26px; height: 26px; color: #fff; }
+  .stat-number {
+    font-family: var(--font-display); font-size: 2.25rem; font-weight: 700;
+    color: var(--color-primary); line-height: 1; margin-bottom: 6px;
+    counter-reset: stat;
+  }
+  .stat-label { font-size: .875rem; color: var(--color-text-2); font-weight: 500; }
+
+  /* ===== COURSES ===== */
+  .courses { background: var(--color-surface); }
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .course-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition);
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .course-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 4px; border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  .course-card:nth-child(1)::before { background: linear-gradient(90deg, #1e3c72, #2a5298); }
+  .course-card:nth-child(2)::before { background: linear-gradient(90deg, #5b21b6, #7c3aed); }
+  .course-card:nth-child(3)::before { background: linear-gradient(90deg, #0f766e, #0d9488); }
+  .course-card:nth-child(4)::before { background: linear-gradient(90deg, #b45309, #d97706); }
+  .course-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+  .course-card-body { padding: 32px 26px; flex: 1; display: flex; flex-direction: column; }
+  .course-icon-wrap {
+    width: 60px; height: 60px; border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px; flex-shrink: 0;
+  }
+  .course-card:nth-child(1) .course-icon-wrap { background: #eff6ff; }
+  .course-card:nth-child(2) .course-icon-wrap { background: #f5f3ff; }
+  .course-card:nth-child(3) .course-icon-wrap { background: #f0fdf4; }
+  .course-card:nth-child(4) .course-icon-wrap { background: #fffbeb; }
+  .course-icon-wrap svg { width: 30px; height: 30px; }
+  .course-card:nth-child(1) .course-icon-wrap svg { color: #1e3c72; }
+  .course-card:nth-child(2) .course-icon-wrap svg { color: #6d28d9; }
+  .course-card:nth-child(3) .course-icon-wrap svg { color: #0f766e; }
+  .course-card:nth-child(4) .course-icon-wrap svg { color: #b45309; }
+  .course-title {
+    font-family: var(--font-display); font-size: 1.1875rem; font-weight: 700;
+    color: var(--color-text-1); margin-bottom: 10px;
+  }
+  .course-desc {
+    font-size: .9375rem; color: var(--color-text-2); line-height: 1.7;
+    margin-bottom: 24px; flex: 1;
+  }
+  .btn-course {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; min-height: 44px;
+    font-size: .875rem; font-weight: 600; border-radius: var(--radius-md);
+    background: transparent; border: 1.5px solid var(--color-border);
+    color: var(--color-primary);
+    transition: all var(--transition); cursor: pointer; touch-action: manipulation;
+    width: fit-content;
+  }
+  .btn-course:hover {
+    background: var(--color-primary); color: #fff; border-color: var(--color-primary);
+    transform: translateX(2px);
+  }
+  .btn-course:active { transform: scale(.97); }
+  .btn-course svg { width: 14px; height: 14px; transition: transform var(--transition-fast); }
+  .btn-course:hover svg { transform: translateX(3px); }
+
+  /* ===== CONTACT ===== */
+  .contact { background: var(--color-white); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: 64px; align-items: start;
+  }
+  .contact-info { padding-top: 8px; }
+  .contact-info-item {
+    display: flex; align-items: flex-start; gap: 16px; margin-bottom: 32px;
+  }
+  .contact-info-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .contact-info-icon svg { width: 22px; height: 22px; color: var(--color-primary); }
+  .contact-info-label {
+    font-size: .8125rem; font-weight: 600; color: var(--color-text-3);
+    text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px;
+  }
+  .contact-info-value { font-size: .975rem; color: var(--color-text-1); font-weight: 500; }
+
+  .contact-form-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl); padding: 40px 36px;
+    box-shadow: var(--shadow-sm);
+  }
+  .form-title {
+    font-family: var(--font-display); font-size: 1.35rem; font-weight: 700;
+    color: var(--color-primary); margin-bottom: 28px;
+  }
+
+  .form-group { margin-bottom: 22px; }
+  .form-label {
+    display: block; font-size: .875rem; font-weight: 600;
+    color: var(--color-text-1); margin-bottom: 8px;
+  }
+  .form-required { color: var(--color-error); margin-left: 3px; }
+  .form-input, .form-textarea {
+    width: 100%; padding: 12px 16px; min-height: 48px;
+    background: var(--color-white);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: .9375rem; color: var(--color-text-1);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    outline: none;
+  }
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(30,60,114,.12);
+  }
+  .form-input.error, .form-textarea.error {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 3px rgba(220,38,38,.1);
+  }
+  .form-textarea { min-height: 130px; resize: vertical; line-height: 1.6; }
+  .form-error {
+    display: none; font-size: .8125rem; color: var(--color-error);
+    margin-top: 6px; align-items: center; gap: 5px;
+  }
+  .form-error.visible { display: flex; }
+  .form-error svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  .btn-submit {
+    width: 100%; padding: 14px 24px; min-height: 52px;
+    background: var(--color-primary); color: #fff;
+    font-size: 1rem; font-weight: 600; border-radius: var(--radius-md);
+    border: none; cursor: pointer; touch-action: manipulation;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    box-shadow: var(--shadow-md);
+  }
+  .btn-submit:hover:not(:disabled) { background: var(--color-primary-l); transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+  .btn-submit:active:not(:disabled) { transform: scale(.98); }
+  .btn-submit:disabled { opacity: .65; cursor: not-allowed; }
+  .btn-submit svg { width: 18px; height: 18px; }
+  .spinner {
+    width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,.3);
+    border-top-color: #fff; border-radius: 50%;
+    animation: spin .6s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Success Banner (inside form) */
+  .form-success {
+    display: none; align-items: flex-start; gap: 14px;
+    background: var(--color-success-bg);
+    border: 1.5px solid #86efac;
+    border-radius: var(--radius-md); padding: 16px 18px;
+    margin-bottom: 24px;
+  }
+  .form-success.show { display: flex; animation: slideDown .25s ease; }
+  .form-success-icon { flex-shrink: 0; }
+  .form-success-icon svg { width: 22px; height: 22px; color: var(--color-success); }
+  .form-success-text strong { display: block; color: #15803d; font-weight: 600; margin-bottom: 3px; }
+  .form-success-text span { color: #166534; font-size: .9rem; }
+
+  /* ===== TOAST ===== */
+  #toast-container {
+    position: fixed; bottom: 28px; right: 24px; z-index: 9999;
+    display: flex; flex-direction: column; gap: 10px; pointer-events: none;
+  }
+  .toast {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--color-primary-d); color: #fff;
+    padding: 14px 18px; border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg); min-width: 280px; max-width: 360px;
+    pointer-events: all; cursor: pointer;
+    animation: toastIn .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  .toast.success { background: #14532d; }
+  .toast.error   { background: #7f1d1d; }
+  .toast-icon svg { width: 20px; height: 20px; flex-shrink: 0; }
+  .toast-body { flex: 1; font-size: .9rem; font-weight: 500; }
+  .toast-close { width: 22px; height: 22px; opacity: .65; flex-shrink: 0; }
+  .toast-close:hover { opacity: 1; }
+  .toast-close svg { width: 16px; height: 16px; }
+  .toast.exit { animation: toastOut .25s ease forwards; }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateX(40px) scale(.92); }
+    to   { opacity: 1; transform: translateX(0) scale(1); }
+  }
+  @keyframes toastOut {
+    from { opacity: 1; transform: translateX(0); }
+    to   { opacity: 0; transform: translateX(40px); }
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: var(--color-primary-d);
+    color: rgba(255,255,255,.75);
+  }
+  .footer-top { padding: 64px 0 48px; }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 48px;
+  }
+  .footer-brand { }
+  .footer-logo {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
+    color: #fff; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
+  }
+  .footer-logo-icon {
+    width: 36px; height: 36px; background: var(--color-accent);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .footer-logo-icon svg { width: 20px; height: 20px; color: var(--color-primary); }
+  .footer-brand-desc { font-size: .9rem; line-height: 1.75; max-width: 280px; margin-bottom: 24px; }
+  .footer-social { display: flex; gap: 10px; }
+  .footer-social-btn {
+    width: 38px; height: 38px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.7);
+    transition: background var(--transition-fast), color var(--transition-fast);
+    cursor: pointer;
+  }
+  .footer-social-btn:hover { background: var(--color-accent); color: var(--color-primary); border-color: var(--color-accent); }
+  .footer-social-btn svg { width: 18px; height: 18px; }
+  .footer-col-title {
+    font-size: .875rem; font-weight: 700; color: #fff;
+    text-transform: uppercase; letter-spacing: .06em; margin-bottom: 20px;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 12px; }
+  .footer-links a {
+    font-size: .9125rem; color: rgba(255,255,255,.65);
+    transition: color var(--transition-fast); display: inline-flex; align-items: center; gap: 6px;
+  }
+  .footer-links a:hover { color: var(--color-accent-l); }
+  .footer-links a svg { width: 13px; height: 13px; opacity: 0; transition: opacity var(--transition-fast), transform var(--transition-fast); }
+  .footer-links a:hover svg { opacity: 1; transform: translateX(3px); }
+  .footer-contact-item {
+    display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px;
+  }
+  .footer-contact-item svg { width: 17px; height: 17px; flex-shrink: 0; margin-top: 2px; color: var(--color-accent); }
+  .footer-contact-item span { font-size: .9rem; line-height: 1.55; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 20px 0;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: .85rem;
+  }
+  .footer-bottom-links { display: flex; gap: 20px; }
+  .footer-bottom-links a { color: rgba(255,255,255,.5); transition: color var(--transition-fast); }
+  .footer-bottom-links a:hover { color: rgba(255,255,255,.85); }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .55s ease, transform .55s cubic-bezier(.25,.46,.45,.94);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+    .about-grid { gap: 48px; }
+    .contact-grid { gap: 48px; }
+  }
+  @media (max-width: 768px) {
+    section { padding: 64px 0; }
+    .nav-list { display: none; }
+    .hamburger { display: flex; }
+    .hero { min-height: 480px; padding: 64px 0 80px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .contact-form-card { padding: 28px 22px; }
+  }
+  @media (max-width: 540px) {
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .footer-bottom-links { justify-content: center; }
+  }
+  @media (max-width: 380px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Skip to main content -->
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- ===== HEADER ===== -->
+<header class="header" role="banner">
+  <div class="container">
+    <div class="header-inner">
+      <a href="#home" class="logo" aria-label="Summer Academy School Punjab — Home">
+        <div class="logo-icon" aria-hidden="true">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422M12 14l-6.16-3.422m12.32 0L12 20.055M5.84 10.578L12 20.055"/>
+          </svg>
+        </div>
+        <span>Summer Academy</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-list" id="nav-list">
+          <li><a href="#home"    class="nav-link active" aria-current="page">Home</a></li>
+          <li><a href="#about"   class="nav-link">About</a></li>
+          <li><a href="#courses" class="nav-link">Courses</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="hamburger" id="hamburger"
+        aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg id="hamburger-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" role="navigation" aria-label="Mobile navigation">
+    <ul class="nav-list">
+      <li><a href="#home"    class="nav-link" onclick="closeMobileNav()">Home</a></li>
+      <li><a href="#about"   class="nav-link" onclick="closeMobileNav()">About</a></li>
+      <li><a href="#courses" class="nav-link" onclick="closeMobileNav()">Courses</a></li>
+      <li><a href="#contact" class="nav-link" onclick="closeMobileNav()">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main id="main">
+
+  <!-- HERO SECTION -->
+  <section id="home" class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg-art" aria-hidden="true">
+      <div class="hero-circle hero-circle-1"></div>
+      <div class="hero-circle hero-circle-2"></div>
+      <div class="hero-circle hero-circle-3"></div>
+      <div class="hero-dots"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow" aria-hidden="true">
+          <span class="hero-eyebrow-dot"></span>
+          Est. 2010 — Punjab, India
+        </div>
+
+        <h1 id="hero-title" class="hero-title">
+          Welcome to<br><span>Summer Academy</span><br>School Punjab
+        </h1>
+        <p class="hero-subtitle">
+          Your gateway to excellence in education — where knowledge meets character,
+          and every student is empowered to reach their full potential.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#courses" class="btn btn-primary">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+            Explore Courses
+          </a>
+          <button class="btn btn-outline" id="welcome-toggle" aria-expanded="false" aria-controls="welcome-msg">
+            <svg id="welcome-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3l14 9-14 9V3z"/>
+            </svg>
+            <span id="welcome-btn-text">Show Welcome Message</span>
+          </button>
+        </div>
+
+        <div id="welcome-msg" class="welcome-message" role="status" aria-live="polite">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+          </svg>
+          Welcome to Summer Academy School Punjab! We are excited to have you here.
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p class="section-tag">Who We Are</p>
+          <h2 id="about-title" class="section-title">Nurturing Minds,<br>Building Futures</h2>
+
+          <p>
+            <span class="highlight">Summer Academy School Punjab</span> is a leading educational institution
+            dedicated to providing quality education and fostering the development of well-rounded students.
+            Since our establishment in 2010, we have been committed to academic excellence and character development.
+          </p>
+          <p>
+            Our experienced faculty members are passionate about teaching and mentoring students to achieve
+            their full potential. We believe in creating a supportive learning environment where every student
+            can thrive and succeed — academically, socially, and personally.
+          </p>
+          <p>
+            With state-of-the-art facilities and modern teaching methods, we prepare students for the challenges
+            of the future while instilling values of integrity, discipline, and social responsibility.
+          </p>
+          <div style="margin-top: 28px;">
+            <a href="#contact" class="btn btn-navy" style="width: fit-content;">
+              Get in Touch
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="stats-grid reveal reveal-delay-2">
+          <div class="stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div class="stat-number" id="stat-year">2010</div>
+            <div class="stat-label">Year Founded</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <div class="stat-number">500<span style="font-size:1.5rem">+</span></div>
+            <div class="stat-label">Students Enrolled</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div class="stat-number">50<span style="font-size:1.5rem">+</span></div>
+            <div class="stat-label">Expert Faculty</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+              </svg>
+            </div>
+            <div class="stat-number">98<span style="font-size:1.5rem">%</span></div>
+            <div class="stat-label">Pass Rate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES SECTION -->
+  <section id="courses" class="courses" aria-labelledby="courses-title">
+    <div class="container">
+      <div class="section-header centered reveal">
+        <p class="section-tag">What We Offer</p>
+        <h2 id="courses-title" class="section-title">Our Courses</h2>
+        <p class="section-desc">
+          Explore our diverse range of courses designed to unlock every student's potential
+          across science, mathematics, languages, and the arts.
+        </p>
+      </div>
+
+      <div class="courses-grid">
+        <!-- Course 1 -->
+        <article class="course-card reveal reveal-delay-1" aria-labelledby="course-1-title">
+          <div class="course-card-body">
+            <div class="course-icon-wrap" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+              </svg>
+            </div>
+            <h3 id="course-1-title" class="course-title">Science &amp; Technology</h3>
+            <p class="course-desc">
+              Explore the wonders of science through hands-on experiments and modern laboratory facilities.
+              Learn physics, chemistry, and biology in an interactive, discovery-driven environment.
+            </p>
+            <button class="btn-course" onclick="showCourseInfo('Science &amp; Technology')">
+              Learn More
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Course 2 -->
+        <article class="course-card reveal reveal-delay-2" aria-labelledby="course-2-title">
+          <div class="course-card-body">
+            <div class="course-icon-wrap" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <h3 id="course-2-title" class="course-title">Mathematics &amp; Logic</h3>
+            <p class="course-desc">
+              Develop problem-solving skills and mathematical thinking. Our curriculum covers arithmetic,
+              algebra, geometry, and advanced concepts to build a strong analytical foundation.
+            </p>
+            <button class="btn-course" onclick="showCourseInfo('Mathematics &amp; Logic')">
+              Learn More
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Course 3 -->
+        <article class="course-card reveal reveal-delay-3" aria-labelledby="course-3-title">
+          <div class="course-card-body">
+            <div class="course-icon-wrap" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+            </div>
+            <h3 id="course-3-title" class="course-title">Languages &amp; Literature</h3>
+            <p class="course-desc">
+              Master English and other languages with expert instructors. Enhance communication skills
+              through rich reading, expressive writing, and in-depth study of world literature.
+            </p>
+            <button class="btn-course" onclick="showCourseInfo('Languages &amp; Literature')">
+              Learn More
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Course 4 -->
+        <article class="course-card reveal reveal-delay-4" aria-labelledby="course-4-title">
+          <div class="course-card-body">
+            <div class="course-icon-wrap" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <h3 id="course-4-title" class="course-title">Arts &amp; Creativity</h3>
+            <p class="course-desc">
+              Express yourself through drawing, painting, music, and performance. Develop creative thinking,
+              artistic appreciation, and the confidence to bring your unique vision to life.
+            </p>
+            <button class="btn-course" onclick="showCourseInfo('Arts &amp; Creativity')">
+              Learn More
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Info -->
+        <div class="reveal">
+          <p class="section-tag">Reach Us</p>
+          <h2 id="contact-title" class="section-title">Get in Touch</h2>
+          <p class="section-desc" style="margin-bottom: 40px;">
+            We would love to hear from you. Whether you have a question about admissions,
+            courses, or anything else — our team is ready to help.
+          </p>
+
+          <div class="contact-info">
+            <div class="contact-info-item">
+              <div class="contact-info-icon" aria-hidden="true">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="contact-info-label">Address</p>
+                <p class="contact-info-value">123 Education Street, Amritsar, Punjab 143001</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon" aria-hidden="true">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="contact-info-label">Phone</p>
+                <p class="contact-info-value">+91 (183) 555-0123</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon" aria-hidden="true">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="contact-info-label">Email</p>
+                <p class="contact-info-value">info@summeracademy.edu.in</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon" aria-hidden="true">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="contact-info-label">Office Hours</p>
+                <p class="contact-info-value">Mon – Sat &nbsp;|&nbsp; 8:00 AM – 5:00 PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="reveal reveal-delay-2">
+          <div class="contact-form-card">
+            <p class="form-title">Send us a Message</p>
+
+            <!-- Success banner -->
+            <div class="form-success" id="form-success" role="alert" aria-live="polite">
+              <div class="form-success-icon" aria-hidden="true">
+                <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <div class="form-success-text">
+                <strong>Message sent successfully!</strong>
+                <span>Thank you! We will get back to you within 24–48 hours.</span>
+              </div>
+            </div>
+
+            <form id="contact-form" novalidate>
+
+              <!-- Name -->
+              <div class="form-group">
+                <label for="name" class="form-label">
+                  Full Name <span class="form-required" aria-label="required">*</span>
+                </label>
+                <input
+                  type="text" id="name" name="name"
+                  class="form-input" placeholder="Enter your full name"
+                  autocomplete="name" aria-required="true"
+                  aria-describedby="name-error">
+                <div class="form-error" id="name-error" role="alert" aria-live="assertive">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                  </svg>
+                  <span id="name-error-msg">Please enter your full name (min. 2 characters).</span>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="form-group">
+                <label for="email" class="form-label">
+                  Email Address <span class="form-required" aria-label="required">*</span>
+                </label>
+                <input
+                  type="email" id="email" name="email"
+                  class="form-input" placeholder="Enter your email address"
+                  autocomplete="email" aria-required="true"
+                  aria-describedby="email-error">
+                <div class="form-error" id="email-error" role="alert" aria-live="assertive">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                  </svg>
+                  <span id="email-error-msg">Please enter a valid email address.</span>
+                </div>
+              </div>
+
+              <!-- Message -->
+              <div class="form-group">
+                <label for="message" class="form-label">
+                  Message <span class="form-required" aria-label="required">*</span>
+                </label>
+                <textarea
+                  id="message" name="message"
+                  class="form-textarea" placeholder="Write your message here..."
+                  aria-required="true" aria-describedby="message-error"></textarea>
+                <div class="form-error" id="message-error" role="alert" aria-live="assertive">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                  </svg>
+                  <span id="message-error-msg">Please enter a message (min. 10 characters).</span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-submit" id="submit-btn">
+                <span id="submit-text">Send Message</span>
+                <svg id="submit-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="footer-logo-icon" aria-hidden="true">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+              </svg>
+            </div>
+            Summer Academy School
+          </div>
+          <p class="footer-brand-desc">
+            Empowering the next generation through quality education, strong values,
+            and a nurturing learning environment since 2010.
+          </p>
+          <div class="footer-social" aria-label="Social media links">
+            <a href="#" class="footer-social-btn" aria-label="Follow on Facebook">
+              <svg fill="currentColor" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+            <a href="#" class="footer-social-btn" aria-label="Follow on Twitter">
+              <svg fill="currentColor" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a href="#" class="footer-social-btn" aria-label="Follow on YouTube">
+              <svg fill="currentColor" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <p class="footer-col-title">Quick Links</p>
+          <ul class="footer-links">
+            <li><a href="#home">Home <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a></li>
+            <li><a href="#about">About Us <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a></li>
+            <li><a href="#courses">Courses <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a></li>
+            <li><a href="#contact">Contact <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a></li>
+          </ul>
+        </div>
+
+        <!-- Programs -->
+        <div>
+          <p class="footer-col-title">Programs</p>
+          <ul class="footer-links">
+            <li><a href="#courses">Science &amp; Tech <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a></li>
+            <li><a href="#courses">Mathematics <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a></li>
+            <li><a href="#courses">Languages <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a></li>
+            <li><a href="#courses">Arts &amp; Creativity <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <p class="footer-col-title">Contact Info</p>
+          <div class="footer-contact-item">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span>123 Education Street,<br>Amritsar, Punjab 143001</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            <span>+91 (183) 555-0123</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <span>info@summeracademy.edu.in</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="footer-bottom">
+      <p>&copy; 2026 Summer Academy School Punjab. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast Container -->
+<div id="toast-container" aria-live="polite" aria-label="Notifications"></div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  /* ─── MOBILE NAV ─── */
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+  const hamburgerIcon = document.getElementById('hamburger-icon');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', String(isOpen));
+    hamburgerIcon.innerHTML = isOpen
+      ? '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>'
+      : '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>';
+  });
+
+  document.addEventListener('click', e => {
+    if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) {
+      closeMobileNav();
+    }
+  });
+
+  function closeMobileNav() {
+    mobileNav.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburgerIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>';
+  }
+
+  /* ─── ACTIVE NAV ON SCROLL (Intersection Observer) ─── */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('a.nav-link');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          const isActive = link.getAttribute('href') === '#' + id;
+          link.classList.toggle('active', isActive);
+          link.setAttribute('aria-current', isActive ? 'page' : 'false');
+        });
+      }
+    });
+  }, { rootMargin: '-50% 0px -50% 0px', threshold: 0 });
+
+  sections.forEach(section => observer.observe(section));
+
+  /* ─── WELCOME TOGGLE ─── */
+  const welcomeToggle = document.getElementById('welcome-toggle');
+  const welcomeMsg    = document.getElementById('welcome-msg');
+  const welcomeBtnTxt = document.getElementById('welcome-btn-text');
+  const welcomeIcon   = document.getElementById('welcome-icon');
+  let welcomeShown = false;
+
+  welcomeToggle.addEventListener('click', () => {
+    welcomeShown = !welcomeShown;
+    welcomeMsg.classList.toggle('show', welcomeShown);
+    welcomeToggle.setAttribute('aria-expanded', String(welcomeShown));
+    welcomeBtnTxt.textContent = welcomeShown ? 'Hide Message' : 'Show Welcome Message';
+    welcomeIcon.innerHTML = welcomeShown
+      ? '<path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>'
+      : '<path stroke-linecap="round" stroke-linejoin="round" d="M5 3l14 9-14 9V3z"/>';
+  });
+
+  /* ─── COURSE LEARN MORE ─── */
+  const courseDetails = {
+    'Science &amp; Technology': 'Our Science & Technology program offers hands-on lab work, STEM projects, and expert-led sessions in Physics, Chemistry, and Biology.',
+    'Mathematics &amp; Logic':  'Mathematics & Logic builds strong problem-solving skills with expert guidance through Algebra, Calculus, Statistics, and competitive math preparation.',
+    'Languages &amp; Literature': 'Our Languages program develops fluency, critical thinking, and literary appreciation in English plus regional languages.',
+    'Arts &amp; Creativity':    'Arts & Creativity nurtures expression through painting, music, drama, and digital arts — building confidence and creative intelligence.',
+  };
+
+  function showCourseInfo(course) {
+    const detail = courseDetails[course] || 'Contact us to learn more about this course.';
+    showToast('info', course, detail);
+  }
+
+  /* ─── TOAST SYSTEM ─── */
+  const toastContainer = document.getElementById('toast-container');
+
+  function showToast(type, title, message) {
+    const icons = {
+      success: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
+      error:   '<path stroke-linecap="round" stroke-linejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
+      info:    '<path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>',
+    };
+    const toast = document.createElement('div');
+    toast.className = `toast${type === 'success' ? ' success' : type === 'error' ? ' error' : ''}`;
+    toast.setAttribute('role', 'status');
+    toast.innerHTML = `
+      <div class="toast-icon" aria-hidden="true">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          ${icons[type] || icons.info}
+        </svg>
+      </div>
+      <div class="toast-body">
+        <strong style="display:block;margin-bottom:2px">${title}</strong>
+        <span style="opacity:.85;font-size:.85rem">${message}</span>
+      </div>
+      <button class="toast-close" onclick="dismissToast(this.parentElement)" aria-label="Dismiss notification">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    `;
+    toastContainer.appendChild(toast);
+    setTimeout(() => dismissToast(toast), 5000);
+  }
+
+  function dismissToast(toast) {
+    if (!toast || !toast.parentElement) return;
+    toast.classList.add('exit');
+    setTimeout(() => toast.remove(), 280);
+  }
+
+  /* ─── CONTACT FORM VALIDATION ─── */
+  const form       = document.getElementById('contact-form');
+  const nameInput  = document.getElementById('name');
+  const emailInput = document.getElementById('email');
+  const msgInput   = document.getElementById('message');
+  const submitBtn  = document.getElementById('submit-btn');
+  const submitText = document.getElementById('submit-text');
+  const submitIcon = document.getElementById('submit-icon');
+  const formSuccess = document.getElementById('form-success');
+
+  function setFieldError(input, errorEl, message, show) {
+    const errorMsg = errorEl.querySelector('span');
+    if (message) errorMsg.textContent = message;
+    input.classList.toggle('error', show);
+    errorEl.classList.toggle('visible', show);
+    input.setAttribute('aria-invalid', String(show));
+  }
+
+  function clearError(input, errorEl) {
+    setFieldError(input, errorEl, null, false);
+  }
+
+  function validateName() {
+    const v = nameInput.value.trim();
+    const errEl = document.getElementById('name-error');
+    if (!v) { setFieldError(nameInput, errEl, 'Full name is required.', true); return false; }
+    if (v.length < 2) { setFieldError(nameInput, errEl, 'Name must be at least 2 characters.', true); return false; }
+    clearError(nameInput, errEl); return true;
+  }
+
+  function validateEmail() {
+    const v = emailInput.value.trim();
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const errEl = document.getElementById('email-error');
+    if (!v) { setFieldError(emailInput, errEl, 'Email address is required.', true); return false; }
+    if (!re.test(v)) { setFieldError(emailInput, errEl, 'Please enter a valid email address.', true); return false; }
+    clearError(emailInput, errEl); return true;
+  }
+
+  function validateMessage() {
+    const v = msgInput.value.trim();
+    const errEl = document.getElementById('message-error');
+    if (!v) { setFieldError(msgInput, errEl, 'A message is required.', true); return false; }
+    if (v.length < 10) { setFieldError(msgInput, errEl, 'Message must be at least 10 characters.', true); return false; }
+    clearError(msgInput, errEl); return true;
+  }
+
+  /* Validate on blur (UI/UX Pro Max: inline-validation) */
+  nameInput.addEventListener('blur', validateName);
+  emailInput.addEventListener('blur', validateEmail);
+  msgInput.addEventListener('blur', validateMessage);
+
+  /* Clear error on input */
+  nameInput.addEventListener('input', () => { if (nameInput.value.trim().length >= 2) clearError(nameInput, document.getElementById('name-error')); });
+  emailInput.addEventListener('input', () => { if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) clearError(emailInput, document.getElementById('email-error')); });
+  msgInput.addEventListener('input', () => { if (msgInput.value.trim().length >= 10) clearError(msgInput, document.getElementById('message-error')); });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const n = validateName();
+    const em = validateEmail();
+    const m = validateMessage();
+    if (!n || !em || !m) {
+      /* Focus first invalid field */
+      if (!n) { nameInput.focus(); }
+      else if (!em) { emailInput.focus(); }
+      else { msgInput.focus(); }
+      return;
+    }
+    /* Loading state */
+    submitBtn.disabled = true;
+    submitText.textContent = 'Sending…';
+    submitIcon.style.display = 'none';
+    const spinner = document.createElement('div');
+    spinner.className = 'spinner';
+    submitBtn.appendChild(spinner);
+
+    /* Simulate async send */
+    await new Promise(r => setTimeout(r, 1200));
+
+    /* Success */
+    submitBtn.disabled = false;
+    submitText.textContent = 'Send Message';
+    submitIcon.style.display = '';
+    spinner.remove();
+    form.reset();
+    formSuccess.classList.add('show');
+    formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    showToast('success', 'Message Sent!', 'We will get back to you within 24–48 hours.');
+    setTimeout(() => formSuccess.classList.remove('show'), 7000);
+  });
+
+  /* ─── SCROLL REVEAL ─── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  /* ─── CLOSE MOBILE NAV ON ESC ─── */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeMobileNav();
+  });
+
+  /* ─── KEYBOARD TRAP PREVENTION IN MOBILE NAV ─── */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Tab' && mobileNav.classList.contains('open')) {
+      const focusable = mobileNav.querySelectorAll('a, button');
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); hamburger.focus(); }
+    }
+  });
+</script>
+</body>
+</html>
